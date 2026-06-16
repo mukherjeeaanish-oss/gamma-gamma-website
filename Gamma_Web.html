@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gama Gama Biriyani - Self Ordering Kiosk</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #1c0a00;
+            --surface-color: #2b1408;
+            --primary-color: #db4112;
+            --primary-dark: #b8330b;
+            --accent-color: #ffb300;
+            --text-main: #ffffff;
+            --text-muted: #a8948a;
+            --success: #2e7d32;
+            --danger: #c62828;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--surface-color);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #3d1c0b;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 15px rgba(219, 65, 18, 0.4);
+        }
+
+        .brand-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+        }
+
+        .cart-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.1s, background-color 0.2s;
+            box-shadow: 0 4px 15px rgba(219, 65, 18, 0.4);
+        }
+
+        .cart-btn:active {
+            transform: scale(0.95);
+            background-color: var(--primary-dark);
+        }
+
+        .cart-badge {
+            background-color: white;
+            color: var(--primary-color);
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 14px;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .banner {
+            background: linear-gradient(to right, rgba(43, 20, 8, 0.9), rgba(43, 20, 8, 0.4)), url('https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?q=80&w=2000&auto=format&fit=crop') center/cover;
+            padding: 40px 30px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .banner p {
+            color: var(--accent-color);
+            font-size: 18px;
+        }
+
+        .controls-section {
+            background-color: var(--surface-color);
+            padding: 20px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .day-selector {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .day-btn {
+            background-color: #3d1c0b;
+            color: var(--text-muted);
+            border: 1px solid #5a2a10;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            min-width: 80px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .day-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(219, 65, 18, 0.5);
+        }
+
+        .meal-toggle {
+            display: flex;
+            background-color: #3d1c0b;
+            border-radius: 30px;
+            overflow: hidden;
+            width: fit-content;
+        }
+
+        .meal-btn {
+            padding: 12px 30px;
+            border: none;
+            background: none;
+            color: var(--text-muted);
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .meal-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .menu-container {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            background-color: var(--surface-color);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #3d1c0b;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+
+        .menu-card:active {
+            transform: scale(0.98);
+        }
+
+        .menu-img {
+            height: 160px;
+            background-color: #3d1c0b;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .veg-icon {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .veg-icon::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background-color: var(--success);
+            border-radius: 50%;
+        }
+
+        .menu-info {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        /* Quantity & Add Controls */
+        .item-actions {
+            align-self: flex-end;
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+        }
+
+        .add-btn {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .add-btn:active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--surface-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            width: 110px;
+            overflow: hidden;
+        }
+
+        .qty-controls button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 34px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .qty-controls button:active { background-color: var(--primary-dark); }
+        .qty-controls span {
+            color: white;
+            font-weight: bold;
+            flex: 1;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .dosai-section {
+            margin: 0 30px 30px 30px;
+            background: linear-gradient(145deg, #2b1408, #3d1c0b);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--accent-color);
+        }
+
+        .dosai-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .dosai-header h2 {
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dosai-select {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--bg-color);
+            color: white;
+            border: 1px solid var(--primary-color);
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        .dosai-add-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--surface-color);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #5a2a10;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 20px;
+            background-color: #1a0c06;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #3d1c0b;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .clear-cart-btn {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+        .clear-cart-btn:active { background-color: rgba(198, 40, 40, 0.2); }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            background-color: #1a0c06;
+            border-top: 1px solid #3d1c0b;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #3d1c0b;
+        }
+
+        .cart-item-title {
+            font-size: 16px;
+            font-weight: bold;
+            flex: 1;
+            padding-right: 15px;
+        }
+
+        /* Table Sizing Options */
+        .size-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #3d1c0b;
+        }
+
+        .size-btn {
+            background-color: #3d1c0b;
+            color: var(--text-muted);
+            border: 2px solid #5a2a10;
+            padding: 12px 20px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 16px;
+        }
+
+        .size-btn.active {
+            background-color: var(--primary-dark);
+            color: white;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(255, 179, 0, 0.2);
+        }
+
+        .table-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 10px;
+        }
+
+        .table-btn {
+            background-color: #3d1c0b;
+            border: 2px solid #5a2a10;
+            color: white;
+            padding: 20px 10px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-btn i { font-size: 24px; color: var(--success); }
+        
+        .table-btn.occupied {
+            background-color: #2c1010;
+            border-color: var(--danger);
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        .table-btn.occupied i { color: var(--danger); }
+
+        .table-btn.selected {
+            background-color: var(--primary-dark);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(255, 179, 0, 0.4);
+        }
+        .table-btn.selected i { color: var(--accent-color); }
+
+        .payment-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            background-color: #3d1c0b;
+            color: white;
+            border: 1px solid #5a2a10;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .payment-btn i { font-size: 24px; color: var(--accent-color); }
+        .payment-btn:active { background-color: var(--primary-dark); }
+
+        .action-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .action-btn:disabled {
+            background-color: #5a2a10;
+            color: #888;
+            cursor: not-allowed;
+        }
+
+        .success-content {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .success-icon {
+            font-size: 80px;
+            color: var(--success);
+            margin-bottom: 20px;
+            animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .order-number {
+            font-size: 32px;
+            color: var(--text-main);
+            margin: 10px 0 20px 0;
+            background: #1a0c06;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px dashed var(--accent-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-section">
+            <div class="logo-icon"><i class="fa-solid fa-bowl-food"></i></div>
+            <div>
+                <div class="brand-title">GAMA GAMA BIRIYANI</div>
+                <div class="brand-subtitle">Authentic Chennai Flavors</div>
+            </div>
+        </div>
+        <button class="cart-btn" onclick="openCart()">
+            <i class="fa-solid fa-basket-shopping"></i> View Cart
+            <span class="cart-badge" id="cart-count">0</span>
+        </button>
+    </header>
+
+    <div class="main-container">
+        <div class="banner">
+            <h1>Authentic Chennai Biriyani</h1>
+            <p>சென்னையின் சுவையான பிரியாணி • Freshly cooked, every batch</p>
+        </div>
+
+        <div class="controls-section">
+            <div class="day-selector" id="day-selector">
+                <!-- Days populated via JS -->
+            </div>
+            
+            <div class="meal-toggle">
+                <button class="meal-btn active" id="btn-lunch" onclick="setMeal('Lunch')">
+                    <i class="fa-regular fa-sun"></i> Lunch Menu
+                </button>
+                <button class="meal-btn" id="btn-dinner" onclick="setMeal('Dinner')">
+                    <i class="fa-solid fa-moon"></i> Dinner Menu
+                </button>
+            </div>
+        </div>
+
+        <div class="dosai-section" id="dosai-section">
+            <div class="dosai-header">
+                <h2><i class="fa-solid fa-fire-burner"></i> Hot Dosai Varieties (All Day)</h2>
+            </div>
+            <select class="dosai-select" id="dosai-dropdown">
+                <option value="" disabled selected>Select a Dosai variety...</option>
+                <option value="Mini Veetu Dosai (2pcs)">Mini Veetu Dosai (2pcs)</option>
+                <option value="Mini Ghee Dosai (2pcs)">Mini Ghee Dosai (2pcs)</option>
+                <option value="Mini Masala Dosai (2pcs)">Mini Masala Dosai (2pcs)</option>
+                <option value="Mini Ghee Masala Dosai (2pcs)">Mini Ghee Masala Dosai (2pcs)</option>
+                <option value="Mini Podi Dosai (2pcs)">Mini Podi Dosai (2pcs)</option>
+                <option value="Mini Ghee Podi Dosai (2pcs)">Mini Ghee Podi Dosai (2pcs)</option>
+                <option value="Mini Onion Dosai (2pcs)">Mini Onion Dosai (2pcs)</option>
+                <option value="Onion Uthappam (1pc)">Onion Uthappam (1pc)</option>
+                <option value="Podi Uthappam (1pc)">Podi Uthappam (1pc)</option>
+                <option value="Onion Podi Uthappam (1pc)">Onion Podi Uthappam (1pc)</option>
+            </select>
+            <button class="dosai-add-btn" onclick="addDosaiToCart()">+ Add Selected Dosai</button>
+        </div>
+
+        <div class="menu-container" id="menu-grid">
+            <!-- Items populated via JS -->
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Your Order</h2>
+                <div>
+                    <button class="clear-cart-btn" onclick="clearCart()"><i class="fa-solid fa-trash"></i> Clear Cart</button>
+                    <button class="close-btn" onclick="closeModal('cart-modal')"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div class="modal-body" id="cart-items-container">
+                <!-- Cart items here -->
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn" id="proceed-table-btn" onclick="openTableSelection()">Select Table <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Selection Modal -->
+    <div class="modal-overlay" id="table-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Select Your Table</h2>
+                <button class="close-btn" onclick="closeModal('table-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="size-options">
+                    <button class="size-btn active" onclick="setTableSize('2', this)"><i class="fa-solid fa-user-group"></i> 2 People</button>
+                    <button class="size-btn" onclick="setTableSize('4', this)"><i class="fa-solid fa-users"></i> 4 People</button>
+                    <button class="size-btn" onclick="setTableSize('Family', this)"><i class="fa-solid fa-users-rectangle"></i> Family Table</button>
+                </div>
+                
+                <p style="margin-bottom: 15px; color: var(--text-muted); text-align: center;">Choose a comfortable spot. Red tables are occupied.</p>
+                <div class="table-grid" id="table-grid">
+                    <!-- Tables generated via JS -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn" id="proceed-payment-btn" disabled onclick="openPayment()">Proceed to Payment <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="payment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Select Payment Method</h2>
+                <button class="close-btn" onclick="closeModal('payment-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <button class="payment-btn" onclick="placeOrder('UPI')">
+                    <i class="fa-brands fa-google-pay"></i> UPI / QR Scan
+                </button>
+                <button class="payment-btn" onclick="placeOrder('Card')">
+                    <i class="fa-solid fa-credit-card"></i> Credit / Debit Card
+                </button>
+                <button class="payment-btn" onclick="placeOrder('COD')">
+                    <i class="fa-solid fa-coins"></i> Cash at Counter (COD)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-body success-content">
+                <i class="fa-solid fa-circle-check success-icon"></i>
+                <h1 style="margin-bottom: 10px;">Order Placed!</h1>
+                <div class="order-number" id="order-number-display">#0000</div>
+                <p style="color: var(--text-main); font-size: 22px; font-weight: bold; margin-bottom: 10px; line-height: 1.4;">
+                    please proceed to counter and get your token, Thank you for ordering.
+                </p>
+                <p id="receipt-details" style="font-size: 16px; color: var(--text-muted); margin-bottom: 30px;"></p>
+                <button class="action-btn" onclick="resetKiosk()">Start New Order</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Web Audio API for Sound Effects ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'click') {
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(600, now);
+                oscillator.frequency.exponentialRampToValueAtTime(100, now + 0.05);
+                gainNode.gain.setValueAtTime(0.1, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                oscillator.start(now);
+                oscillator.stop(now + 0.05);
+            } 
+            else if (type === 'add') {
+                oscillator.type = 'triangle';
+                oscillator.frequency.setValueAtTime(500, now);
+                oscillator.frequency.setValueAtTime(800, now + 0.1);
+                gainNode.gain.setValueAtTime(0.1, now);
+                gainNode.gain.linearRampToValueAtTime(0, now + 0.2);
+                oscillator.start(now);
+                oscillator.stop(now + 0.2);
+            }
+            else if (type === 'success') {
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(523.25, now); 
+                oscillator.frequency.setValueAtTime(659.25, now + 0.15); 
+                oscillator.frequency.setValueAtTime(783.99, now + 0.3); 
+                oscillator.frequency.setValueAtTime(1046.50, now + 0.45); 
+                
+                gainNode.gain.setValueAtTime(0, now);
+                gainNode.gain.linearRampToValueAtTime(0.2, now + 0.1);
+                gainNode.gain.setValueAtTime(0.2, now + 0.45);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 1.0);
+                
+                oscillator.start(now);
+                oscillator.stop(now + 1.0);
+            }
+        }
+
+        // Global click listener for base sound
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button') && !e.target.closest('.add-btn') && !e.target.closest('.dosai-add-btn') && !e.target.closest('.payment-btn') && !e.target.closest('.qty-controls')) {
+                playSound('click');
+            }
+        });
+
+        // --- Data Definitions ---
+        const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        
+        const dailyMenu = {
+            "Sun": {
+                Lunch: ["Seeraga Samba Veg Biryani", "Curd Rice & Potato Varuval", "Ponni Rice", "Brinjal & Drumstick Sambar", "Paruppu Rasam", "Sunda Vathal Kuzhambu", "Urulai Podi Varuval", "Carrot & Green Peas Poriyal", "Siru Keerai Kootu"],
+                Dinner: ["Chapati", "Idiyappam", "Idly", "Sambar Idly", "Thattu Podi Idly (2pcs)", "Lemon Sevai", "Tiffin Sambar", "Vadacurry", "Channa Masala", "Paneer Butter Masala", "Aloo Paratha"]
+            },
+            "Mon": {
+                Lunch: ["Seeraga Samba Veg Biryani", "Curd Rice & Potato Varuval", "Coconut Rice & Potato Varuval", "Ponni Rice", "Carrot & Beans Sambar", "Paruppu Rasam", "Chinna Vengayam Puli Kuzhambu", "Urulai Podi Varuval", "Cabbage & Carrot Thoran", "Siru Keerai Kootu"],
+                Dinner: ["Chapati", "Idiyappam", "Idly", "Sambar Idly", "Thattu Podi Idly (2pcs)", "Lemon Sevai", "Tiffin Sambar", "Vadacurry", "White Peas Kuruma", "Paneer Butter Masala", "Aloo Paratha"]
+            },
+            "Tue": {
+                Lunch: ["Seeraga Samba Veg Biryani", "Curd Rice & Potato Varuval", "Mango Rice & Potato Varuval", "Ponni Rice", "Brinjal Sambar", "Paruppu Rasam", "Poosinikkai Mor Kuzhambu", "Urulai Podi Varuval", "Beans Usili", "Siru Keerai Kootu"],
+                Dinner: ["Chapati", "Idiyappam", "Idly", "Sambar Idly", "Thattu Podi Idly (2pcs)", "Lemon Sevai", "Tiffin Sambar", "Vadacurry", "Potato & Channa Kuruma", "Paneer Butter Masala", "Aloo Paratha"]
+            },
+            "Wed": {
+                Lunch: ["Seeraga Samba Veg Biryani", "Curd Rice & Potato Varuval", "Coriander Rice & Potato Varuval", "Ponni Rice", "Vendakkai Sambar", "Paruppu Rasam", "Manathakali Vatha Kuzhambu", "Urulai Podi Varuval", "Thirunelveli Aviyal", "Siru Keerai Kootu"],
+                Dinner: ["Chapati", "Idiyappam", "Idly", "Sambar Idly", "Thattu Podi Idly (2pcs)", "Lemon Sevai", "Tiffin Sambar", "Vadacurry", "Kadalai Curry", "Paneer Butter Masala", "Aloo Paratha"]
+            },
+            "Thu": {
+                Lunch: ["Seeraga Samba Veg Biryani", "Curd Rice & Potato Varuval", "Thengai Pal Sadam & Raitha", "Ponni Rice", "Avarakkai Sambar", "Paruppu Rasam", "Mochai Kara Kuzhambu", "Urulai Podi Varuval", "Beetroot & Channa Poriyal", "Siru Keerai Kootu"],
+                Dinner: ["Chapati", "Idiyappam", "Idly", "Sambar Idly", "Thattu Podi Idly (2pcs)", "Lemon Sevai", "Tiffin Sambar", "Vadacurry", "Urulai & Pattani Kuruma", "Paneer Butter Masala", "Aloo Paratha"]
+            },
+            "Fri": {
+                Lunch: ["Seeraga Samba Veg Biryani", "Curd Rice & Potato Varuval", "Tamarind Rice & Potato Varuval", "Ponni Rice", "Mullangi Sambar", "Paruppu Rasam", "Vendakkai Puli Kuzhambu", "Urulai Podi Varuval", "Avarakkai & Mochai Vepudu", "Siru Keerai Kootu"],
+                Dinner: ["Chapati", "Idiyappam", "Idly", "Sambar Idly", "Thattu Podi Idly (2pcs)", "Lemon Sevai", "Tiffin Sambar", "Vadacurry", "White Channa Kuruma", "Paneer Butter Masala", "Aloo Paratha"]
+            },
+            "Sat": {
+                Lunch: ["Seeraga Samba Veg Biryani", "Curd Rice & Potato Varuval", "Veg Brinji & Raitha", "Ponni Rice", "Kadamba Sambar", "Paruppu Rasam", "Bonda Mor Kuzhambu", "Urulai Podi Varuval", "Vaazhaithandu Poriyal", "Siru Keerai Kootu"],
+                Dinner: ["Chapati", "Idiyappam", "Idly", "Sambar Idly", "Thattu Podi Idly (2pcs)", "Lemon Sevai", "Tiffin Sambar", "Vadacurry", "Mixed Vegetable Kuruma", "Paneer Butter Masala", "Aloo Paratha"]
+            }
+        };
+
+        // Strict mapping to pure vegetarian, high-quality images 
+        function getImageUrl(itemName) {
+            const name = itemName.toLowerCase();
+            if (name.includes('biryani') || name.includes('brinji')) return 'https://images.unsplash.com/photo-1589302168068-964664d93cb0?w=400&q=80'; // Veg Pulao/Biryani
+            if (name.includes('curd rice')) return 'https://images.unsplash.com/photo-1626082895617-2c6ad22f166b?w=400&q=80'; // Curd Rice / White dish
+            if (name.includes('sadam') || name.includes('ponni rice') || name.includes('rice')) return 'https://images.unsplash.com/photo-1610192244261-3f33de715812?w=400&q=80'; // Plain Rice Bowl
+            if (name.includes('sambar') && !name.includes('idly')) return 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80'; // Sambar/Dal
+            if (name.includes('rasam')) return 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=80'; // Soupy Rasam
+            if (name.includes('kuzhambu')) return 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&q=80'; // Dark curry
+            if (name.includes('varuval') || name.includes('poriyal') || name.includes('thoran') || name.includes('usili') || name.includes('vepudu') || name.includes('aviyal')) return 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&q=80'; // Dry Veg Preparation
+            if (name.includes('kootu')) return 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80'; // Veggies in Dal
+            if (name.includes('chapati') || name.includes('paratha')) return 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80'; // Roti/Paratha
+            if (name.includes('idly') || name.includes('idiyappam')) return 'https://images.unsplash.com/photo-1589301760014-d929f39ce9b0?w=400&q=80'; // Idli
+            if (name.includes('dosai') || name.includes('uthappam')) return 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400&q=80'; // Dosa
+            if (name.includes('masala') || name.includes('paneer')) return 'https://images.unsplash.com/photo-1631452180519-c014fe946bc0?w=400&q=80'; // Paneer Curry
+            if (name.includes('kuruma') || name.includes('vadacurry') || name.includes('channa')) return 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80'; // Mixed Veg Curry/Channa
+            if (name.includes('sevai')) return 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400&q=80'; // Lemon Rice / Sevai
+            
+            return 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80'; // Default Veg Thali View
+        }
+
+        function escapeSafeId(str) {
+            return str.replace(/[^a-zA-Z0-9]/g, '');
+        }
+
+        // --- State Variables ---
+        let currentDayIndex = new Date().getDay(); // 0-6
+        let currentMeal = "Lunch"; 
+        let cart = {}; // { "Item Name": count }
+        let selectedTable = null;
+        let selectedTableSize = "2"; // Default "2", "4", "Family"
+
+        // --- Initialization ---
+        function init() {
+            renderDaySelector();
+            renderMenu();
+            updateCartUI();
+        }
+
+        // --- UI Rendering ---
+        function renderDaySelector() {
+            const container = document.getElementById('day-selector');
+            container.innerHTML = '';
+            
+            daysOfWeek.forEach((day, index) => {
+                const btn = document.createElement('div');
+                btn.className = `day-btn ${index === currentDayIndex ? 'active' : ''}`;
+                const isToday = index === new Date().getDay();
+                btn.innerHTML = `${day} ${isToday ? '<span>•</span>' : ''}`;
+                btn.onclick = () => {
+                    currentDayIndex = index;
+                    renderDaySelector();
+                    renderMenu();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function setMeal(mealType) {
+            currentMeal = mealType;
+            document.getElementById('btn-lunch').classList.toggle('active', mealType === 'Lunch');
+            document.getElementById('btn-dinner').classList.toggle('active', mealType === 'Dinner');
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-grid');
+            container.innerHTML = '';
+            
+            const dayName = daysOfWeek[currentDayIndex];
+            const items = dailyMenu[dayName][currentMeal];
+
+            items.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'menu-card';
+                const safeId = escapeSafeId(item);
+                
+                card.innerHTML = `
+                    <div class="menu-img" style="background-image: url('${getImageUrl(item)}')">
+                        <div class="veg-icon"></div>
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-title">${item}</div>
+                        <div class="item-actions" id="action-${safeId}">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+                renderItemAction(document.getElementById(`action-${safeId}`), item);
+            });
+        }
+
+        function renderItemAction(container, itemName) {
+            if (!container) return;
+            const qty = cart[itemName] || 0;
+            const safeName = itemName.replace(/'/g, "\\'");
+            
+            if (qty > 0) {
+                container.innerHTML = `
+                    <div class="qty-controls">
+                        <button onclick="updateItemQty('${safeName}', -1)"><i class="fa-solid fa-minus"></i></button>
+                        <span>${qty}</span>
+                        <button onclick="updateItemQty('${safeName}', 1)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <button class="add-btn" onclick="updateItemQty('${safeName}', 1)">
+                        <i class="fa-solid fa-plus"></i> ADD
+                    </button>
+                `;
+            }
+        }
+
+        // --- Cart Logic ---
+        function getCartTotalCount() {
+            return Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+        }
+
+        function updateItemQty(itemName, delta) {
+            if (!cart[itemName]) {
+                if (delta > 0) cart[itemName] = 0;
+                else return; // Can't go below 0
+            }
+            
+            cart[itemName] += delta;
+            
+            if (cart[itemName] <= 0) {
+                delete cart[itemName];
+            }
+            
+            if (delta > 0) playSound('add');
+            else playSound('click');
+            
+            updateCartUI();
+            
+            // Re-render specific action div on menu card
+            const safeId = escapeSafeId(itemName);
+            renderItemAction(document.getElementById(`action-${safeId}`), itemName);
+            
+            // If cart is open, re-render cart items dynamically
+            if(document.getElementById('cart-modal').style.display === 'flex') {
+                renderCartItems();
+                if(Object.keys(cart).length === 0) {
+                    closeModal('cart-modal'); // Auto close if empty
+                }
+            }
+        }
+
+        function addDosaiToCart() {
+            const select = document.getElementById('dosai-dropdown');
+            if (select.value) {
+                updateItemQty(select.value, 1);
+                select.selectedIndex = 0; // reset dropdown
+            }
+        }
+
+        function clearCart() {
+            playSound('click');
+            cart = {};
+            updateCartUI();
+            renderMenu(); // refresh all + and - back to ADD
+            closeModal('cart-modal');
+        }
+
+        function updateCartUI() {
+            const count = getCartTotalCount();
+            document.getElementById('cart-count').innerText = count;
+            const proceedBtn = document.getElementById('proceed-table-btn');
+            
+            if(count > 0) {
+                proceedBtn.disabled = false;
+                proceedBtn.innerHTML = `Proceed to Table (${count} items) <i class="fa-solid fa-arrow-right"></i>`;
+            } else {
+                proceedBtn.disabled = true;
+                proceedBtn.innerHTML = `Cart is Empty`;
+            }
+        }
+
+        // --- Modals & Flow ---
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function openCart() {
+            if (Object.keys(cart).length === 0) {
+                alert("Please add items to your cart first!");
+                return;
+            }
+            renderCartItems();
+            openModal('cart-modal');
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            
+            if(Object.keys(cart).length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#a8948a;">Your cart is empty.</p>';
+                return;
+            }
+
+            Object.keys(cart).forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'cart-item';
+                const safeName = item.replace(/'/g, "\\'");
+                
+                el.innerHTML = `
+                    <div class="cart-item-title">${item}</div>
+                    <div class="qty-controls" style="width: 100px;">
+                        <button onclick="updateItemQty('${safeName}', -1)"><i class="fa-solid fa-minus"></i></button>
+                        <span>${cart[item]}</span>
+                        <button onclick="updateItemQty('${safeName}', 1)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        function openTableSelection() {
+            closeModal('cart-modal');
+            renderTables();
+            openModal('table-modal');
+        }
+        
+        function setTableSize(size, btnElement) {
+            playSound('click');
+            selectedTableSize = size;
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+        }
+
+        function renderTables() {
+            const container = document.getElementById('table-grid');
+            container.innerHTML = '';
+            selectedTable = null;
+            document.getElementById('proceed-payment-btn').disabled = true;
+
+            for (let i = 1; i <= 20; i++) {
+                const btn = document.createElement('div');
+                const isOccupied = (Math.sin(i) * 10000) % 1 > 0.7; 
+                
+                btn.className = `table-btn ${isOccupied ? 'occupied' : ''}`;
+                btn.innerHTML = `
+                    <i class="fa-solid ${isOccupied ? 'fa-user' : 'fa-chair'}"></i>
+                    <span>T-${i}</span>
+                `;
+                
+                if(!isOccupied) {
+                    btn.onclick = () => {
+                        playSound('click');
+                        document.querySelectorAll('.table-btn').forEach(b => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+                        selectedTable = i;
+                        document.getElementById('proceed-payment-btn').disabled = false;
+                    };
+                }
+                container.appendChild(btn);
+            }
+        }
+
+        function openPayment() {
+            closeModal('table-modal');
+            openModal('payment-modal');
+        }
+
+        function placeOrder(method) {
+            playSound('success');
+            closeModal('payment-modal');
+            
+            const orderNum = Math.floor(Math.random() * 9000) + 1000;
+            const sizeText = selectedTableSize === 'Family' ? 'Family Table' : `${selectedTableSize} People`;
+            
+            document.getElementById('order-number-display').innerText = `#${orderNum}`;
+            document.getElementById('receipt-details').innerHTML = `
+                Table No: T-${selectedTable} (${sizeText}) &nbsp;|&nbsp; Payment Method: ${method}
+            `;
+            openModal('success-modal');
+        }
+
+        function resetKiosk() {
+            cart = {};
+            selectedTable = null;
+            selectedTableSize = "2"; // Reset default
+            
+            // Reset sizing UI
+            const sizeBtns = document.querySelectorAll('.size-btn');
+            if(sizeBtns.length) {
+                sizeBtns.forEach(b => b.classList.remove('active'));
+                sizeBtns[0].classList.add('active');
+            }
+
+            currentDayIndex = new Date().getDay();
+            currentMeal = "Lunch";
+            
+            closeModal('success-modal');
+            init();
+        }
+
+        window.onload = init;
+
+    </script>
+</body>
+</html>
