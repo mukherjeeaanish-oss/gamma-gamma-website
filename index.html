@@ -798,81 +798,81 @@
             "Mini Onion Dosai (2pcs)", "Onion Uthappam (1pc)", "Podi Uthappam (1pc)", "Onion Podi Uthappam (1pc)"
         ];
 
-        // Custom Dictionary Mapping directly to your local file names
+        // Custom Dictionary Mapping directly to your local file names (Root directory version)
         function getImageUrl(itemName) {
             const name = itemName.toLowerCase();
             
             // Biryani & Rice
-            if (name.includes('seeraga samba') || name.includes('biryani')) return 'images/seeraga_samba_veg_biryani.png';
-            if (name.includes('brinji')) return 'images/veg_brinji.png';
-            if (name.includes('curd rice & appalam')) return 'images/curd_rice_appalam.png';
-            if (name.includes('curd rice & vadagam')) return 'images/curd_rice_vadagam.png';
-            if (name.includes('curd rice')) return 'images/curd_rice_urulai.png'; 
-            if (name.includes('lemon rice')) return 'images/lemon_rice.png';
-            if (name.includes('coconut rice')) return 'images/coconut_rice.png';
-            if (name.includes('tomato rice')) return 'images/tomato_rice.png';
-            if (name.includes('tamarind')) return 'images/tamarind.png';
-            if (name.includes('sambar rice')) return 'images/sambar_rice.png';
-            if (name.includes('ponni rice') || name.includes('sadam') || name.includes('coriander rice') || name.includes('mango rice')) return 'images/ponni_rice.png'; 
+            if (name.includes('seeraga samba') || name.includes('biryani')) return 'seeraga_samba_veg_biryani.png';
+            if (name.includes('brinji')) return 'veg_brinji.png';
+            if (name.includes('curd rice & appalam')) return 'curd_rice_appalam.png';
+            if (name.includes('curd rice & vadagam')) return 'curd_rice_vadagam.png';
+            if (name.includes('curd rice')) return 'curd_rice_urulai.png'; 
+            if (name.includes('lemon rice')) return 'lemon_rice.png';
+            if (name.includes('coconut rice')) return 'coconut_rice.png';
+            if (name.includes('tomato rice')) return 'tomato_rice.png';
+            if (name.includes('tamarind')) return 'tamarind.png';
+            if (name.includes('sambar rice')) return 'sambar_rice.png';
+            if (name.includes('ponni rice') || name.includes('sadam') || name.includes('coriander rice') || name.includes('mango rice')) return 'ponni_rice.png'; 
             
             // Sambar & Rasam
-            if (name.includes('paruppu rasam')) return 'images/paruppu_rasam.png';
-            if (name.includes('carrot & beans sambar')) return 'images/carrot_beans_sambar.png';
-            if (name.includes('drumstick sambar')) return 'images/brinjal_drumstick_sambar.png';
-            if (name.includes('brinjal sambar')) return 'images/brinjal_sambar.png';
-            if (name.includes('arachvitta sambar')) return 'images/arachvitta_sambar.png';
-            if (name.includes('kadamba sambar')) return 'images/kadamba_sambar.png';
-            if (name.includes('mullangi sambar')) return 'images/mullangi_sambar.png';
-            if (name.includes('sambar') && !name.includes('idly') && !name.includes('tiffin')) return 'images/arachvitta_sambar.png'; 
+            if (name.includes('paruppu rasam')) return 'paruppu_rasam.png';
+            if (name.includes('carrot & beans sambar')) return 'carrot_beans_sambar.png';
+            if (name.includes('drumstick sambar')) return 'brinjal_drumstick_sambar.png';
+            if (name.includes('brinjal sambar')) return 'brinjal_sambar.png';
+            if (name.includes('arachvitta sambar')) return 'arachvitta_sambar.png';
+            if (name.includes('kadamba sambar')) return 'kadamba_sambar.png';
+            if (name.includes('mullangi sambar')) return 'mullangi_sambar.png';
+            if (name.includes('sambar') && !name.includes('idly') && !name.includes('tiffin')) return 'arachvitta_sambar.png'; 
             
             // Kuzhambu
-            if (name.includes('chinna vengayam puli kuzhambu')) return 'images/chinna_vengayam_kuzhambu.png';
-            if (name.includes('poosinikkai') || name.includes('mor kuzhambu') && !name.includes('bonda')) return 'images/poonaikkai_mor_kuzhambu.png';
-            if (name.includes('manathakali')) return 'images/manathakali_kuzhambu.png';
-            if (name.includes('mochai kara kuzhambu')) return 'images/mochai_kuzhambu.png';
-            if (name.includes('vendakkai puli kuzhambu')) return 'images/vendakkai_puli_kuzhambu.png';
-            if (name.includes('bonda mor kuzhambu')) return 'images/bonda_vathal_kuzhambu.png';
-            if (name.includes('sunda vathal kuzhambu')) return 'images/sundakkai_vatha_kuzhambu.png';
-            if (name.includes('kuzhambu')) return 'images/chinna_vengayam_kuzhambu.png'; 
+            if (name.includes('chinna vengayam puli kuzhambu')) return 'chinna_vengayam_kuzhambu.png';
+            if (name.includes('poosinikkai') || name.includes('mor kuzhambu') && !name.includes('bonda')) return 'poonaikkai_mor_kuzhambu.png';
+            if (name.includes('manathakali')) return 'manathakali_kuzhambu.png';
+            if (name.includes('mochai kara kuzhambu')) return 'mochai_kuzhambu.png';
+            if (name.includes('vendakkai puli kuzhambu')) return 'vendakkai_puli_kuzhambu.png';
+            if (name.includes('bonda mor kuzhambu')) return 'bonda_vathal_kuzhambu.png';
+            if (name.includes('sunda vathal kuzhambu')) return 'sundakkai_vatha_kuzhambu.png';
+            if (name.includes('kuzhambu')) return 'chinna_vengayam_kuzhambu.png'; 
             
             // Poriyal / Varuval / Kootu
-            if (name.includes('urulai podi varuval')) return 'images/urulai_podi_varuval.png';
-            if (name.includes('potato varuval') || name.includes('urulai')) return 'images/potato_varuval.png';
-            if (name.includes('siru keerai kootu')) return 'images/siru_keerai_kootu.png';
-            if (name.includes('cabbage & carrot')) return 'images/cabbage_carrot_thoran.png';
-            if (name.includes('beans usili')) return 'images/beans_usili.png';
-            if (name.includes('brinjal poriyal')) return 'images/brinjal_poriyal.png';
-            if (name.includes('cluster beans')) return 'images/cluster_beans_poriyal.png';
-            if (name.includes('raw banana')) return 'images/raw_banana_poriyal.png';
-            if (name.includes('capsicum')) return 'images/capsicum_poriyal.png';
-            if (name.includes('poriyal') || name.includes('vepudu') || name.includes('aviyal') || name.includes('thoran')) return 'images/mixed_veg_poriyal.png'; 
+            if (name.includes('urulai podi varuval')) return 'urulai_podi_varuval.png';
+            if (name.includes('potato varuval') || name.includes('urulai')) return 'potato_varuval.png';
+            if (name.includes('siru keerai kootu')) return 'siru_keerai_kootu.png';
+            if (name.includes('cabbage & carrot')) return 'cabbage_carrot_thoran.png';
+            if (name.includes('beans usili')) return 'beans_usili.png';
+            if (name.includes('brinjal poriyal')) return 'brinjal_poriyal.png';
+            if (name.includes('cluster beans')) return 'cluster_beans_poriyal.png';
+            if (name.includes('raw banana')) return 'raw_banana_poriyal.png';
+            if (name.includes('capsicum')) return 'capsicum_poriyal.png';
+            if (name.includes('poriyal') || name.includes('vepudu') || name.includes('aviyal') || name.includes('thoran')) return 'mixed_veg_poriyal.png'; 
             
             // Tiffins
-            if (name.includes('sambar idly')) return 'images/sambar_idly.png';
-            if (name.includes('thattu podi idly')) return 'images/thattu_podi_idly.png';
-            if (name.includes('set idly')) return 'images/set_idly.png';
-            if (name.includes('idly')) return 'images/idly.png';
-            if (name.includes('idiyappam')) return 'images/idiyappam.png';
-            if (name.includes('chapati')) return 'images/chapati.png';
-            if (name.includes('paratha')) return 'images/paratha.png';
-            if (name.includes('sevai')) return 'images/lemon_sevai.png';
-            if (name.includes('tiffin sambar')) return 'images/tiffin_sambar.png';
+            if (name.includes('sambar idly')) return 'sambar_idly.png';
+            if (name.includes('thattu podi idly')) return 'thattu_podi_idly.png';
+            if (name.includes('set idly')) return 'set_idly.png';
+            if (name.includes('idly')) return 'idly.png';
+            if (name.includes('idiyappam')) return 'idiyappam.png';
+            if (name.includes('chapati')) return 'chapati.png';
+            if (name.includes('paratha')) return 'paratha.png';
+            if (name.includes('sevai')) return 'lemon_sevai.png';
+            if (name.includes('tiffin sambar')) return 'tiffin_sambar.png';
             
             // Curries & Gravies
-            if (name.includes('vadacurry')) return 'images/vadacurry.png';
-            if (name.includes('kuruma') || name.includes('channa') || name.includes('kadalai')) return 'images/urulai_pattani_kuruma.png';
-            if (name.includes('paneer')) return 'images/paneer_butter_masala.png';
+            if (name.includes('vadacurry')) return 'vadacurry.png';
+            if (name.includes('kuruma') || name.includes('channa') || name.includes('kadalai')) return 'urulai_pattani_kuruma.png';
+            if (name.includes('paneer')) return 'paneer_butter_masala.png';
             
             // Dosais & Uthappams
-            if (name.includes('ghee masala') || name.includes('masala dosai')) return 'images/masala_dosai.png';
-            if (name.includes('ghee dosai') || name.includes('ghee podi') || name.includes('benne')) return 'images/ghee_dosai.png';
-            if (name.includes('onion dosai')) return 'images/onion_dosai.png';
-            if (name.includes('veg dosai')) return 'images/mix_veg_dosai.png';
-            if (name.includes('veetu') || name.includes('podi dosai') || name.includes('dosai')) return 'images/plain_dosai.png';
-            if (name.includes('uthappam')) return 'images/onion_uthappam.png';
+            if (name.includes('ghee masala') || name.includes('masala dosai')) return 'masala_dosai.png';
+            if (name.includes('ghee dosai') || name.includes('ghee podi') || name.includes('benne')) return 'ghee_dosai.png';
+            if (name.includes('onion dosai')) return 'onion_dosai.png';
+            if (name.includes('veg dosai')) return 'mix_veg_dosai.png';
+            if (name.includes('veetu') || name.includes('podi dosai') || name.includes('dosai')) return 'plain_dosai.png';
+            if (name.includes('uthappam')) return 'onion_uthappam.png';
             
             // Absolute Fallback
-            return 'images/mixed_veg_poriyal.png'; 
+            return 'mixed_veg_poriyal.png'; 
         }
 
         function escapeSafeId(str) {
